@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b19;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#18352d;border-bottom:1px solid #345347}
+h1{margin:0;color:#73d5a1}
+header p{color:#b8c9c0;margin-bottom:0}
+main{max-width:750px;margin:auto;padding:18px}
+.welcome,.panel{background:#1c302a;padding:18px;border-radius:15px;margin-bottom:16px}
+textarea,input{width:100%;padding:13px;border:1px solid #476456;border-radius:9px;background:#10221c;color:white;font-size:16px}
+button{background:#28a66a;color:white;border:0;padding:12px 17px;border-radius:9px;font-size:15px;cursor:pointer}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.module{background:#203b31;padding:20px 12px;border-radius:13px;text-align:center;cursor:pointer}
+.module span{display:block;font-size:27px;margin-bottom:8px}
+#result{white-space:pre-wrap;color:#b8e8ca;margin-top:12px}
+.task{padding:10px;background:#294238;border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
+small{color:#b8c9c0}
+footer{text-align:center;color:#9aafa5;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🤖 VISHAL AI</h1>
+<p>Your Personal AI Assistant</p>
+</header>
+<main>
+<section class="welcome">
+<h2>नमस्ते! स्वागत है 👋</h2>
+<p>आज मैं आपके लिए क्या कर सकता हूँ?</p>
+<textarea id="command" rows="3" placeholder="अपना काम यहाँ लिखें..."></textarea>
+<br><br>
+<button onclick="sendCommand()">काम भेजें</button>
+<div id="result"></div>
+</section>
+
+<h3>आपका Dashboard</h3>
+<div class="modules">
+<div class="module" onclick="openModule('YouTube')"><span>🎬</span>YouTube</div>
+<div class="module" onclick="openModule('BharosaMart')"><span>🛒</span>BharosaMart</div>
+<div class="module" onclick="openModule('Study')"><span>📚</span>Study</div>
+<div class="module" onclick="openModule('Daily Tasks')"><span>📅</span>Daily Tasks</div>
+<div class="module" onclick="openModule('Research')"><span>🔎</span>Research</div>
+<div class="module" onclick="openModule('Automation')"><span>⚙️</span>Automation</div>
+</div>
+
+<section class="panel" style="margin-top:18px">
+<h3>📝 My Tasks</h3>
+<input id="taskInput" placeholder="अपना आज का काम लिखें">
+<br><br>
+<button onclick="addTask()">काम जोड़ें</button>
+<div id="tasks"></div>
+</section>
+</main>
+<footer>VISHAL AI • Your AI, Your Control</footer>
+
+<script>
+function sendCommand(){
+let value=document.getElementById('command').value.trim();
+if(!value)return;
+document.getElementById('result').textContent=
+"आपका काम दर्ज हो गया है:\n"+value+
+"\n\nअभी AI कनेक्शन जोड़ा नहीं गया है।";
+}
+function openModule(name){
+document.getElementById('result').textContent=
+name+" मॉड्यूल चुना गया है।";
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function addTask(){
+let input=document.getElementById('taskInput');
+let value=input.value.trim();
+if(!value)return;
+let tasks=JSON.parse(localStorage.getItem('vishalTasks')||'[]');
+tasks.push(value);
+localStorage.setItem('vishalTasks',JSON.stringify(tasks));
+input.value='';
+showTasks();
+}
+function showTasks(){
+let tasks=JSON.parse(localStorage.getItem('vishalTasks')||'[]');
+document.getElementById('tasks').innerHTML='';
+tasks.forEach((task,index)=>{
+let div=document.createElement('div');
+div.className='task';
+let span=document.createElement('span');
+span.textContent='• '+task+' ';
+let btn=document.createElement('button');
+btn.textContent='हटाएँ';
+btn.style.marginLeft='8px';
+btn.onclick=()=>{
+tasks.splice(index,1);
+localStorage.setItem('vishalTasks',JSON.stringify(tasks));
+showTasks();
+};
+div.append(span,btn);
+document.getElementById('tasks').appendChild(div);
+});
+}
+showTasks();
+</script>
+</body>
+</html>
