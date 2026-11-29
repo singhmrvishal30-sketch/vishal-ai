@@ -135,6 +135,34 @@ area.appendChild(div);
 showTasks();
 showHistory();
 </script>
+
+<section class="panel">
+  <h3>🔗 Vishal AI Backend</h3>
+  <p id="backendStatus">कनेक्शन जाँचा नहीं गया है।</p>
+  <button onclick="checkBackend()">Check Connection</button>
+</section>
+
+<script>
+async function checkBackend() {
+  const status = document.getElementById("backendStatus");
+  status.textContent = "कनेक्शन जाँचा जा रहा है...";
+
+  try {
+    const response = await fetch(
+      "https://vishal-ai-backend.singhmrvishal30.workers.dev"
+    );
+
+    if (!response.ok) throw new Error("Connection failed");
+
+    const data = await response.json();
+    status.textContent =
+      data.name + " — " + data.status + " — " + data.message;
+  } catch (error) {
+    status.textContent = "कनेक्शन नहीं हुआ। कृपया दोबारा जाँचें।";
+  }
+}
+</script>
+
 </body>
 </html>
 
